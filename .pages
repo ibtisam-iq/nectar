@@ -6,6 +6,5 @@ nav:
   - CI/CD & Delivery: delivery
   - Observability & Security: observability-security
   - Operations: operations
-  - Servers & Runtime: servers
   - About: about.md
 

@@ -1,0 +1,4 @@
+title: Nginx
+nav:
+  - Overview: README.md
+  - Configuration & Reverse Proxy: configuration-and-reverse-proxy.md

@@ -1,7 +1,0 @@
-title: Nginx
-nav:
-  - Home: nginx.md
-  - Default Web Page: default-web-root.md
-  - Nginx Configuration: nginx-conf.md
-  - Sites-Available and Sites-Enabled: sites-enabled-default.md
-  - ...

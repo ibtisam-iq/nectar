@@ -244,7 +244,7 @@ shop-api on client (172.16.0.2:8080) client=172.16.0.3 xff=172.16.0.2
 
 ## Related
 
-- [nginx](../../../servers/nginx/nginx.md): nginx installation and configuration notes
+- [nginx](../../nginx/configuration-and-reverse-proxy.md): nginx reverse proxy and configuration notes
 - [Connectivity Testing](connectivity-testing.md): `curl --resolve` and timings
 - [Ports and Sockets](ports-and-sockets.md): backend bind addresses
 

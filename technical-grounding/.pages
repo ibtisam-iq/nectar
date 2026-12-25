@@ -7,6 +7,7 @@ nav:
   - codebase-structures
   - linux
   - networking
+  - nginx
   - bash
   - python
   - vim

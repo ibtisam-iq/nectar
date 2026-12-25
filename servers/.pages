@@ -1,8 +1,0 @@
-nav:
-  - Home: README.md
-  - nginx
-  - tomcat
-  - mysql
-  - mariadb
-  - postgresql
-  - mongodb
