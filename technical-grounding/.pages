@@ -3,7 +3,6 @@ nav:
   - Home: README.md
   - yaml
   - ssh
-  - dual-boot
   - basics
   - codebase-structures
   - linux
