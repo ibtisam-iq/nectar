@@ -150,6 +150,7 @@ exclude_docs: |
   .gitattributes
   requirements.txt
   /plan/
+  /_archive/
   /AGENTS.md
   _sources/
 
