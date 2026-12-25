@@ -132,13 +132,13 @@ hide:
     <p class="nx-card__desc">Prometheus telemetry, Grafana dashboards, Elastic logging, vulnerability scanning, and hardening practices.</p>
   </a>
 
-  <a href="operations/" class="nx-card">
+  <a href="technical-grounding/" class="nx-card">
     <div class="nx-card__head">
       <span class="nx-card__icon">⚡</span>
-      <span class="nx-card__badge">Ops</span>
+      <span class="nx-card__badge">Foundations</span>
     </div>
-    <div class="nx-card__title">Operations &amp; Runbooks</div>
-    <p class="nx-card__desc">Production incident playbooks, self-hosted CI runners, WireGuard mesh networks, and server configuration.</p>
+    <div class="nx-card__title">Foundations &amp; Linux</div>
+    <p class="nx-card__desc">Linux systems internals, networking, Nginx reverse proxying, scripting, and foundational infrastructure concepts.</p>
   </a>
 
   <a href="about/" class="nx-card">

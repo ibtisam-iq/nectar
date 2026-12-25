@@ -5,6 +5,5 @@ nav:
   - Containers & Orchestration: containers-orchestration
   - CI/CD & Delivery: delivery
   - Observability & Security: observability-security
-  - Operations: operations
   - About: about.md
 

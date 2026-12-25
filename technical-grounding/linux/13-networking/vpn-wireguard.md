@@ -144,7 +144,6 @@ peer: WebPublicKeyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
 
 ## Related
 
-- [WireGuard VPN setup](../../../operations/wireguard/README.md): a full WireGuard server build on a VPS
 - [Routing](routing.md): forwarding and return paths
 
 Captured on Rocky Linux 10.2 and Ubuntu 24.04.4 (wireguard-tools v1.0.20250521 on Rocky) on iximiuz Labs FlexBox microVMs, kernel 6.1.167, 2026-09. Public keys are replaced with placeholders.
