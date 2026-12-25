@@ -1,6 +1,6 @@
 # Monitoring and Capacity
 
-Monitoring turns one-off checks into continuous signals, and capacity planning uses those signals to add resources before they run out. This page covers the vocabulary and the host-level checks; fleet dashboards and alerting live under [Observability and Security](../../../observability-security/index.md).
+Monitoring turns one-off checks into continuous signals, and capacity planning uses those signals to add resources before they run out. This page covers the vocabulary and the host-level checks; fleet dashboards and alerting live under [Observability](../../../observability/index.md).
 
 **Track:** Core · **Interview weight:** Low
 
@@ -143,7 +143,7 @@ The `sar` archive supplies the history: peak load per day, memory trend, disk gr
 ## Related
 
 - [Methodology](methodology.md): the metrics worth monitoring
-- [Observability and Security](../../../observability-security/index.md): fleet dashboards and alerting
+- [Observability](../../../observability/index.md): fleet dashboards and alerting
 - [journalctl](../09-logging/journalctl.md): logs as a monitoring source
 - [systemctl](../08-systemd-and-services/systemctl.md): service state and `--failed`
 

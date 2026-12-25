@@ -123,13 +123,22 @@ hide:
     <p class="nx-card__desc">ArgoCD GitOps synchronization, GitHub Actions pipelines, quality gates, artifact repositories, and promotion workflows.</p>
   </a>
 
-  <a href="observability-security/" class="nx-card">
+  <a href="observability/" class="nx-card">
+    <div class="nx-card__head">
+      <span class="nx-card__icon">📊</span>
+      <span class="nx-card__badge">Telemetry</span>
+    </div>
+    <div class="nx-card__title">Observability</div>
+    <p class="nx-card__desc">Prometheus metrics, Grafana dashboards, Alertmanager routing, and Elastic Stack (ECK) centralized logging.</p>
+  </a>
+
+  <a href="security/" class="nx-card">
     <div class="nx-card__head">
       <span class="nx-card__icon">🛡️</span>
-      <span class="nx-card__badge">Reliability</span>
+      <span class="nx-card__badge">Security</span>
     </div>
-    <div class="nx-card__title">Observability &amp; Security</div>
-    <p class="nx-card__desc">Prometheus telemetry, Grafana dashboards, Elastic logging, vulnerability scanning, and hardening practices.</p>
+    <div class="nx-card__title">Infra Security</div>
+    <p class="nx-card__desc">Supply-chain scanning with Trivy, cluster hardening, secrets management, and policy-as-code guardrails.</p>
   </a>
 
   <a href="technical-grounding/" class="nx-card">

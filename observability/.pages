@@ -1,0 +1,5 @@
+title: Observability
+nav:
+  - Overview: index.md
+  - Prometheus & Grafana: prometheus-grafana
+  - Elastic Stack (ECK): elastic-stack

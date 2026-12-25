@@ -4,6 +4,7 @@ nav:
   - Cloud & Infrastructure: cloud-infrastructure
   - Containers & Orchestration: containers-orchestration
   - CI/CD & Delivery: delivery
-  - Observability & Security: observability-security
+  - Infra Security: security
+  - Observability: observability
   - About: about.md
 
