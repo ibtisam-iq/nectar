@@ -29,7 +29,7 @@ hide:
         <span class="nx-hero__stat-sep">•</span>
         <span class="nx-hero__stat"><span class="nx-hero__stat-icon">☁️</span> Multi-Cloud &amp; GitOps</span>
         <span class="nx-hero__stat-sep">•</span>
-        <span class="nx-hero__stat"><span class="nx-hero__stat-icon">⚡</span> 10 Knowledge Domains</span>
+        <span class="nx-hero__stat"><span class="nx-hero__stat-icon">⚡</span> 6 Active Domains</span>
       </div>
     </div>
 
@@ -59,26 +59,26 @@ hide:
           <div class="nx-terminal__row nx-terminal__row--out">
             <span class="nx-terminal__check">✓</span>
             <span class="nx-terminal__label">Cluster:</span>
-            <span class="nx-terminal__val">Multi-cluster EKS <span class="nx-terminal__sep">•</span> Cilium CNI <span class="nx-terminal__sep">•</span> Istio</span>
+            <span class="nx-terminal__val">Amazon EKS <span class="nx-terminal__sep">•</span> kubeadm <span class="nx-terminal__sep">•</span> Helm &amp; Kustomize</span>
           </div>
           <div class="nx-terminal__row nx-terminal__row--out">
             <span class="nx-terminal__check">✓</span>
             <span class="nx-terminal__label">Delivery:</span>
-            <span class="nx-terminal__val">ArgoCD GitOps <span class="nx-terminal__sep">•</span> Automated Canary</span>
+            <span class="nx-terminal__val">Argo CD GitOps <span class="nx-terminal__sep">•</span> GitHub Actions</span>
           </div>
           <div class="nx-terminal__row nx-terminal__row--out">
             <span class="nx-terminal__check">✓</span>
             <span class="nx-terminal__label">Telemetry:</span>
-            <span class="nx-terminal__val">Prometheus <span class="nx-terminal__sep">•</span> Grafana <span class="nx-terminal__sep">•</span> OpenTelemetry</span>
+            <span class="nx-terminal__val">Prometheus <span class="nx-terminal__sep">•</span> Grafana <span class="nx-terminal__sep">•</span> Elastic (ECK)</span>
           </div>
           <div class="nx-terminal__row nx-terminal__row--out">
             <span class="nx-terminal__check">✓</span>
-            <span class="nx-terminal__label">Hardened:</span>
-            <span class="nx-terminal__val">Rootless Pods <span class="nx-terminal__sep">•</span> Vault Secrets</span>
+            <span class="nx-terminal__label">Security:</span>
+            <span class="nx-terminal__val">Trivy Supply-Chain <span class="nx-terminal__sep">•</span> Linux Hardening</span>
           </div>
           <div class="nx-terminal__row nx-terminal__row--status">
             <span class="nx-terminal__tag">[status]</span>
-            <span class="nx-terminal__msg">All 10 engineering domains verified.</span>
+            <span class="nx-terminal__msg">6 core engineering domains verified.</span>
             <span class="nx-terminal__cursor"></span>
           </div>
         </div>
@@ -101,7 +101,7 @@ hide:
       <span class="nx-card__icon">☸️</span>
       <span class="nx-card__badge">Core</span>
     </div>
-    <div class="nx-card__title">Containers &amp; Orchestration</div>
+    <div class="nx-card__title">Containers &amp; K8s</div>
     <p class="nx-card__desc">Kubernetes architecture, Helm packaging, Docker runtimes, CNI/CRI internals, and production workloads.</p>
   </a>
 
@@ -110,7 +110,7 @@ hide:
       <span class="nx-card__icon">☁️</span>
       <span class="nx-card__badge">Cloud</span>
     </div>
-    <div class="nx-card__title">Cloud &amp; Infrastructure</div>
+    <div class="nx-card__title">Cloud &amp; IaC</div>
     <p class="nx-card__desc">AWS architectures, Cloudflare network security, VPC topologies, IAM policies, and cloud cost control.</p>
   </a>
 
@@ -119,7 +119,7 @@ hide:
       <span class="nx-card__icon">🚀</span>
       <span class="nx-card__badge">GitOps</span>
     </div>
-    <div class="nx-card__title">CI/CD &amp; Delivery</div>
+    <div class="nx-card__title">CI/CD &amp; GitOps</div>
     <p class="nx-card__desc">ArgoCD GitOps synchronization, GitHub Actions pipelines, quality gates, artifact repositories, and promotion workflows.</p>
   </a>
 
@@ -146,7 +146,7 @@ hide:
       <span class="nx-card__icon">⚡</span>
       <span class="nx-card__badge">Foundations</span>
     </div>
-    <div class="nx-card__title">Foundations &amp; Linux</div>
+    <div class="nx-card__title">Foundations</div>
     <p class="nx-card__desc">Linux systems internals, networking, Nginx reverse proxying, scripting, and foundational infrastructure concepts.</p>
   </a>
 

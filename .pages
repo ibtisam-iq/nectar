@@ -1,10 +1,11 @@
 nav:
-  - Home: index.md
-  - Grounding: technical-grounding
-  - Cloud & Infrastructure: cloud-infrastructure
-  - Containers & Orchestration: containers-orchestration
-  - CI/CD & Delivery: delivery
+  - Foundations: technical-grounding
+  - Cloud & IaC: cloud-infrastructure
+  - Containers & K8s: containers-orchestration
+  # - Control Planes & IDP: control-planes-idp
+  - CI/CD & GitOps: delivery
+  # - Stateful Infra: stateful-infra
   - Infra Security: security
   - Observability: observability
-  - About: about.md
-
+  # - Reliability: reliability
+  # - AI Infra: ai-infra

@@ -13,7 +13,8 @@ docs_dir: .  # repo root as docs source; requires same-dir plugin
 
 copyright: >-
   Copyright &copy; 2026
-  <a href="https://www.linkedin.com/in/ibtisam-iq/" target="_blank" rel="noopener">Muhammad Ibtisam</a>.
+  <a href="https://www.linkedin.com/in/ibtisam-iq/" target="_blank" rel="noopener">Muhammad Ibtisam</a>
+  &middot; <a href="/about/">About</a>.
   All rights reserved.
 
 theme:

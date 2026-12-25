@@ -245,12 +245,6 @@ html, body {
   padding: 0.15rem 0 !important;
 }
 
-@media screen and (min-width: 60em) {
-  .md-tabs {
-    display: block !important;
-  }
-}
-
 .md-tabs__list {
   display: flex !important;
   flex-wrap: nowrap !important;
