@@ -1,5 +1,5 @@
 nav:
-  - Foundations: technical-grounding
+  - Foundations: foundations
   - Cloud & IaC: cloud-infrastructure
   - Containers & K8s: containers-orchestration
   # - Control Planes & IDP: control-planes-idp

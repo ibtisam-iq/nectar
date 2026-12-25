@@ -106,7 +106,7 @@ nectar/
 ├── observability-security/
 ├── operations/
 ├── servers/
-└── technical-grounding/
+└── foundations/
 ```
 
 ---

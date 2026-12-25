@@ -20,7 +20,7 @@ Older Nectar pages are not a style reference. When the work changes the plan, up
 
 ## Notes Conventions
 
-These rules apply to every tool folder (Linux is the reference implementation in `technical-grounding/linux/`). The full text is in `plan/standards/`.
+These rules apply to every tool folder (Linux is the reference implementation in `foundations/linux/`). The full text is in `plan/standards/`.
 
 - **Authority:** the writing standard follows the persona post at https://blog.ibtisam-iq.com/my-core-ai-engineering-persona/, then runbook and blog practice, then Diátaxis and the Google developer documentation style guide.
 - **Prose:** no em or en dashes, no spaced hyphens, no banned vocabulary, paragraphs of three sentences at most, declarative third person in topic files, imperative steps only in labs. Never invent experience.
@@ -91,7 +91,7 @@ Claude Code will run it in its sandbox and return the output.
 | `containers-orchestration` | `docker/`, `docker-compose/`, `helm/`, `kubernetes/`, `kustomize/` | Dockerfile patterns, Helm chart authoring, Kubernetes core concepts, networking, storage, security, debugging, workloads, reference cheatsheets. |
 | `delivery` | `argocd/`, `git/`, `github/`, `github-actions/`, `jenkins/`, `nexus/`, `sonarqube/` | GitOps (ArgoCD), CI/CD pipelines, Jenkins shared libraries, Nexus repository layout, SonarQube quality gates. |
 | `operations` | `cicd-stack/`, `wireguard/` | Self‑hosted CI components and WireGuard VPN setup. |
-| `technical-grounding` | Various cheat‑sheets, language‑specific notes, and foundational tutorials | Bash basics, Linux concepts, networking, Python snippets, SSH usage, Vim tips, YAML examples. |
+| `foundations` | Various cheat‑sheets, language‑specific notes, and foundational tutorials | Bash basics, Linux concepts, networking, Python snippets, SSH usage, Vim tips, YAML examples. |
 | `scratchpad` | Ad‑hoc notes and personal experiments | Miscellaneous Markdown files used for quick reference. |
 
 ### 3.3 CI/CD Pipeline

@@ -65,7 +65,7 @@ printf 'TARGET_URL=http://127.0.0.1/\nINTERVAL=5\n' | sudo tee /etc/healthcheck/
 ```ini
 [Unit]
 Description=HTTP health checker
-Documentation=https://nectar.ibtisam-iq.com/technical-grounding/linux/08-systemd-and-services/writing-a-service/
+Documentation=https://nectar.ibtisam-iq.com/foundations/linux/08-systemd-and-services/writing-a-service/
 Wants=network-online.target
 After=network-online.target nginx.service
 
@@ -122,7 +122,7 @@ Created symlink '/etc/systemd/system/multi-user.target.wants/healthcheck.service
      Loaded: loaded (/etc/systemd/system/healthcheck.service; enabled; preset: disabled)
      Active: active (running) since Wed 2026-09-16 19:13:05 UTC; 6s ago
  Invocation: 2c1a5d50aac142a5866b997d62340737
-       Docs: https://nectar.ibtisam-iq.com/technical-grounding/linux/08-systemd-and-services/writing-a-service/
+       Docs: https://nectar.ibtisam-iq.com/foundations/linux/08-systemd-and-services/writing-a-service/
    Main PID: 4831 (healthcheck.sh)
       Tasks: 2 (limit: 51276)
      Memory: 1.2M (max: 64M, available: 62.7M, peak: 2.7M)

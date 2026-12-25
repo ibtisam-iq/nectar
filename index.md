@@ -141,7 +141,7 @@ hide:
     <p class="nx-card__desc">Supply-chain scanning with Trivy, cluster hardening, secrets management, and policy-as-code guardrails.</p>
   </a>
 
-  <a href="technical-grounding/" class="nx-card">
+  <a href="foundations/" class="nx-card">
     <div class="nx-card__head">
       <span class="nx-card__icon">⚡</span>
       <span class="nx-card__badge">Foundations</span>
