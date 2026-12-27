@@ -1,9 +1,10 @@
 title: Basics
 nav:
-  - Index: index.md
-  - SDLC (Software Development Life Cycle): SDLC.md
-  - Programming Fundamentals: programming.md
-  - Frameworks Overview: frameworks.md
-  - Database Fundamentals: database.md
-  - Understanding CLI Commands: understanding-CLI-commands.md
-  - ...
+  - Start Here: index.md
+  - Clients, Servers & Web Apps: client-server-and-web-apps.md
+  - Programming & Runtimes: programming-and-runtimes.md
+  - Frameworks & APIs: frameworks-and-apis.md
+  - Data Formats (JSON, YAML, ENV): data-formats.md
+  - Databases & DBMS: databases-concepts.md
+  - SDLC & DevOps: sdlc-and-devops.md
+  - Reading CLI Commands: cli-fundamentals.md
