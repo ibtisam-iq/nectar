@@ -1,330 +1,99 @@
-# Introduction to YAML
+# YAML: Overview and Scalars
 
-## What is YAML?
-
-YAML (YAML Ain't Markup Language) is a human-readable data serialization format commonly used for configuration files, data exchange, and structured storage. Unlike traditional markup languages like XML or JSON, YAML focuses on simplicity and readability, making it an ideal choice for configuration management.
+YAML (YAML Ain't Markup Language) is a human-readable data serialization format used across Kubernetes manifests, GitHub Actions workflows, Docker Compose files, Helm values, Ansible playbooks, and Crossplane definitions. Every YAML document is built from three primitives: **scalars** (single values), **lists** (ordered sequences), and **mappings** (key-value dictionaries).
 
 ![YAML in DevOps Tools](YAML%20in%20DevOps%20Tools.png)
 
 ---
 
-## Data Structure Support in YAML
+## 1. Scalars (Single Values)
 
-YAML supports various data structures to represent information efficiently. The primary data types in YAML include:
+### Strings and When Quotes Are Actually Needed
 
-### 1. Scalars
-Scalars are single-value data types such as strings, numbers, booleans, and null values.
+Plain (unquoted) strings in YAML **can contain spaces** without quotes. Quotes are only required when a string could be misparsed as YAML syntax or another data type:
 
-- **String**: Strings can be written with or without quotes.
-  
-  ```yaml
-  message: Hello, YAML!
-  title: "My YAML Guide"
-  ```
-
-- **Number**: YAML supports both integers (whole numbers) and floating-point (decimal) values.  
-  Numbers should be written **without quotes**. If quotes are used, the value will be treated as a **string**, not a number.
-
-  ```yaml
-  version: 1       # Integer
-  pi: 3.14159      # Floating-point number
-  temp: "3.5"      # string, NOT a number
-  ```
-
-  > **Tip:**  
-  > In Kubernetes YAMLs, fields like `replicas`, `ports`, and `resource limits` expect real numbers without quotes.
-
-  ```yaml
-  # ✅ Correct (numbers without quotes)
-  replicas: 3
-  cpuLimit: 2.5
-
-  # ❌ Incorrect (numbers inside quotes — treated as strings)
-  replicas: "3"
-  cpuLimit: "2.5"
-  ```
-
-  > **Note:**  
-  > Always write numbers without quotes unless you intentionally want them to behave like strings.
-
-- **Boolean**: Must be written in lowercase (`true` or `false`).
-  
-  ```yaml
-  enabled: true
-  debug: false
-  ```
-
-- **Null**: Represented as `null`, `~`, or left blank.
-  
-  ```yaml
-  value: null
-  another_value: ~
-  empty_value:   
-  ```
-
-### [2. Lists (Arrays)](list-in-yml.md)
-
-Lists are **ordered** collections of items, each item prefixed with a hyphen (`-`).
-
-YAML allows some flexibility in indentation — both styles below are valid and accepted by Kubernetes.
+- Contains `: ` (colon followed by space) or ` #` (space followed by hash).
+- Starts with YAML indicator characters (`-`, `?`, `:`, `,`, `[`, `]`, `{`, `}`, `#`, `&`, `*`, `!`, `|`, `>`, `'`, `"`, `%`, `@`).
+- Matches a boolean, null, or numeric literal that you want treated as text (`"true"`, `"null"`, `"1.0"`, `"0644"`, `"NO"`, `"yes"`, `"on"`).
 
 ```yaml
-colors:
-  - red
-  - green
-  - blue
-```
-or
-```yaml
-colors:
-- red
-- green
-- blue
+app_name: Payment Gateway Service          # Spaces are valid without quotes
+quoted_colon: "Warning: disk space low"    # Quotes required due to ": "
+quoted_hash: 'Keep # literal inside text'  # Single quotes prevent comment parsing
+string_port: "8080"                        # Forced to string instead of integer
 ```
 
-> **Tip:**  
-> While both are correct, using **2 spaces** indentation (first style) is the common convention in Kubernetes YAML files for better readability.
+> [!NOTE]
+> **Single quotes vs. double quotes:** Double quotes (`"..."`) interpret escape sequences such as `\n` and `\t`. Single quotes (`'...'`) treat almost every character literally (to include a literal apostrophe inside single quotes, double it: `'it''s'`).
 
-### [3. Dictionaries (Mappings)](dict-in-yml.md)
-Dictionaries, also known as maps, store key-value pairs.
+### Numbers (Integers and Floats)
+
+Write numeric fields without quotes so parsers treat them as integers or floats rather than strings.
 
 ```yaml
-person:
-  name: Ibtisam
-  age: 25
-  occupation: DevOps Engineer
+replicas: 3
+cpu_limit: 2.5
+offset: -15
+avogadro: 6.02e23
+```
+
+> [!TIP]
+> In Kubernetes manifests, fields such as `replicas` and `containerPort` expect unquoted integers. Quoting `replicas: "3"` causes schema validation failures.
+
+### Booleans
+
+Standard cloud-native convention is lowercase `true` and `false`:
+
+```yaml
+enabled: true
+debug: false
+```
+
+> [!WARNING]
+> In YAML 1.1 parsers (still used by some older tools), unquoted `yes`, `no`, `on`, `off`, and `NO` are parsed as booleans. Always quote country codes, feature names, or version strings that might trigger implicit type conversion. See [Advanced and Production Pitfalls](advanced-and-pitfalls.md).
+
+### Null Values
+
+Represent an explicit empty or unset value with `null`, `~`, or an empty value after the colon:
+
+```yaml
+optional_note: null
+fallback_path: ~
+unset_field:
 ```
 
 ---
 
-## [Multi-line Strings in YAML](multi-line-strings-in-yml.md)
+## 2. Comments
 
-YAML provides two block styles for handling multi-line strings:
-
-### **1. Literal Block Style (`|`)**
-Preserves line breaks, making each line in the YAML file a separate line in the final value.
+Comments start with `#` (preceded by whitespace if inline) and run to the end of the line:
 
 ```yaml
-description: |
-  This is a multi-line string.
-  Each new line is preserved.
-  Useful for storing long paragraphs.
-```
-
-### **2. Folded Block Style (`>`)**
-Folds newlines into spaces, combining multiple lines into a single paragraph unless there’s a blank line.
-
-```yaml
-description: >
-  This is a multi-line string.
-  All lines will be joined into
-  a single paragraph.
+# Full-line comment
+environment: production  # Inline comment
 ```
 
 ---
 
-## Comments in YAML
+## 3. Choosing Lists vs. Mappings
 
-Comments in YAML start with a `#` and are ignored by the parser.
-
-```yaml
-# This is a comment
-app: MyApp  # Inline comment
-```
+- **Use a [List](lists.md)** when order matters or you have multiple items of the same kind without individual field names (for example, container args, pipeline steps, or allowed ports).
+- **Use a [Mapping (Dictionary)](mappings.md)** when each value needs a named key and lookup by name matters more than order (for example, `metadata`, `env`, or service settings).
+- **Combine them in [Nested Structures](nested-structures.md)** when you have a list of structured objects (such as Kubernetes `spec.containers`).
 
 ---
 
-# Key-Value Pairs in YAML
+## 4. Course Map
 
-In YAML, key-value pairs represent data where:
-- **Keys** are always strings (quotes are optional but not required).
-- **Values** can be strings, numbers, lists, or dictionaries.
-- **Quotes** are required for strings containing spaces.
+| Topic | Covers |
+|---|---|
+| [Lists (Sequences)](lists.md) | Single-level, nested, inline, and list-of-mappings patterns |
+| [Mappings (Dictionaries)](mappings.md) | Key-value pairs, nested maps, inline maps, and Kubernetes/Ansible examples |
+| [Nested Structures](nested-structures.md) | Mental model and common mistakes when combining lists and mappings |
+| [Multi-Line Strings](multiline-strings.md) | Literal (`|`), folded (`>`), and chomping indicators (`|-`, `|+`, `>-`, `>+`) |
+| [Key Flexibility Walkthrough](key-flexibility-walkthrough.md) | One key (`fruit`) modeled as direct scalar, top-level mapping, and nested list |
+| [Advanced and Production Pitfalls](advanced-and-pitfalls.md) | Multi-document streams (`---`), anchors/aliases (`&`, `*`, `<<`), YAML 1.1 vs. 1.2, `yamllint`, and `yq` |
 
-```yaml
-app_name: MyApp
-version: 1.0
-owner: "Muhammad Ibtisam"
-```
+## References
 
----
-
-## Understanding Different Types of Values in YAML
-
-Values in YAML can take various forms depending on the type of data being represented. Understanding how different values behave is crucial for writing efficient and error-free YAML configurations.
-
-### **1. String Values and When to Use Quotes**
-Strings are sequences of characters and can be written with or without quotes. However, quotes are required in the following cases:
-
-- When the string contains spaces.
-- When it includes special characters like `:` or `#`.
-- When it starts with special characters (e.g., `yes`, `no`, `on`, `off` may be interpreted as booleans).
-- When it includes special YAML-reserved words like `null`.
-
-```yaml
-message: HelloWorld  # Unquoted string
-quote_example: "This: is a valid string"  # Quoted string
-special_chars: 'Be careful with # and :'  # Single-quoted string
-```
-
-### **2. Numeric Values (No Quotes Required)**
-YAML supports both integers and floating-point numbers. Unlike some languages, YAML does not require explicit type declarations for numbers.
-
-```yaml
-integer_example: 42
-float_example: 3.14
-negative_number: -15
-scientific_notation: 6.02e23  # Exponential notation
-```
-
-### **3. Boolean Values (No Quotes Required)**
-Boolean values are used to represent true or false conditions. In YAML, they must always be written in lowercase.
-
-```yaml
-is_active: true
-is_deleted: false
-```
-
-### **4. Null Values (No Quotes Required)**
-YAML provides multiple ways to represent null values. These are useful when a key exists but does not hold any meaningful value.
-
-```yaml
-null_value_1: null
-null_value_2: ~
-null_value_3:   # Blank space also represents null
-```
-
-### **5. Lists as Values (No Quotes Required)**
-Lists allow multiple values under a single key. Each item in a list is prefixed with a hyphen (`-`). Quotes are generally not required unless the item contains spaces or special characters.
-
-```yaml
-fruits:
-  - apple
-  - banana
-  - "golden cherry"
-```
-
-### **6. Dictionaries as Values (Quotes Sometimes Required)**
-Dictionaries (mappings) allow complex structures where a value itself is a set of key-value pairs. Quotes are required for dictionary keys only if they contain special characters.
-
-```yaml
-person:
-  name: Ibtisam
-  age: 30
-  "home address": "123 Main St"  # Quotes required due to space
-```
-
----
-
-## When to Use a List vs. a Dictionary?
-
-Understanding when to use a **list** versus a **dictionary** is crucial in YAML:
-
-- **Use a List When:**
-  - You have multiple values that belong to the same category.
-  - The **order** of items matters (e.g., steps in a process, a list of tasks).
-  - You do not need named keys for each item.
-  
-  **Example:** List of colors
-  ```yaml
-  colors:
-    - red
-    - green
-    - blue
-  ```
-
-- **Use a Dictionary When:**
-  - You need to store key-value pairs.
-  - The items need **named labels** for better readability.
-  - The order does not necessarily matter.
-  
-  **Example:** Storing person details
-  ```yaml
-  person:
-    name: Aafia
-    age: 53
-    occupation: "neuroscientist and educator"
-  ```
-
----
-
-## [How Lists and Dictionaries Work Together](list-and-dict.md)
-Often, lists and dictionaries are used in combination to create more structured data.
-
-**Example:** A list of people, where each person has a dictionary of attributes:
-
-```yaml
-people:
-  - name: Alice
-    age: 30
-    city: Metropolis
-  - name: Bob
-    age: 25
-    city: Gotham
-```
-
-This structure allows for an easy way to represent multiple entries while keeping the attributes organized.
-
----
-
-## [Use Case Example: Using 'fruit' as a Key with Direct, Nested, and Nested List Values](detailed-example.md)
-
-YAML uses key-value pairs, where keys are strings and values can be strings, numbers, lists, or dictionaries. This guide shows how to use `fruit` as a key in three ways: (1) directly mapping to a value, (2) as a top-level dictionary key with nested content, and (3) as a key for a nested list structure. Follow these examples to master YAML’s flexibility.
-
----
-
-## Common Pitfalls in YAML
-
-### 1. Indentation Errors
-YAML uses indentation to define structure, and mixing spaces with tabs or using inconsistent indentation levels will cause errors.
-
-**Incorrect:**
-```yaml
-name: Ibtisam
-  age: 25  # Inconsistent indentation
-```
-
-**Correct:**
-```yaml
-name: Ibtisam
-age: 25  # Consistent indentation
-```
-
-### 2. Case Sensitivity
-YAML is case-sensitive. For example:
-
-```yaml
-enabled: true  # Correct
-ENABLED: True  # Incorrect (boolean values must be lowercase)
-```
-
-### 3. Special Characters in Strings
-Certain characters, such as `:` and `#`, may require quoting to avoid misinterpretation.
-
-```yaml
-message: "This: is a valid string"
-comment: "Be careful with # symbols!"
-```
-
----
-
-## YAML Validation Tip 🚀
-
-Before applying your YAML files (especially in Kubernetes), **always validate your YAML syntax**.  
-Tiny mistakes — like bad indentation or quoting numbers as strings — can cause big headaches during deployments!
-
-You can quickly validate your YAML at [**yamllint.com**](https://www.yamllint.com/).  
-
-It automatically checks for:
-- Syntax errors
-- Bad formatting
-- Incorrect data types
-- Indentation mistakes
-
----
-
-## Conclusion
-
-YAML is a powerful and human-friendly format that supports scalars, lists, and dictionaries. Understanding its syntax and common pitfalls is essential for writing error-free YAML files. Additionally, mastering different types of values in YAML helps create more structured and readable configurations. In the next chapters, we will explore lists, dictionaries, and their real-world applications.
-
-[Official Documentation](https://yaml.org/spec/history/2003-09-01.html)
+- [YAML 1.2.2 Official Specification](https://yaml.org/spec/1.2.2/)
