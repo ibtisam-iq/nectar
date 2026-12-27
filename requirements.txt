@@ -7,4 +7,5 @@ mkdocs-section-index
 mkdocs-same-dir
 mkdocs-autorefs==1.4.5
 mkdocs-minify-plugin
+markdown-callouts==0.4.0
 pygments==2.21.0
