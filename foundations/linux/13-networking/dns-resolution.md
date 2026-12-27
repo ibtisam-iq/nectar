@@ -382,7 +382,7 @@ The glibc resolver asks the servers in order and moves on after a timeout or a `
 
 - [DNS Not Resolving](../interview/scenarios/dns-not-resolving.md): the full troubleshooting scenario
 - [Network Configuration](network-configuration.md): where DNS servers are set
-- [curl and DNS](../../networking/curl-dns-resolution.md): name resolution from the client side
+- [curl and DNS](../../networking/dns-and-curl-debugging.md): name resolution from the client side
 - [Ports and Sockets](ports-and-sockets.md): checking what listens on port 53
 
 Captured on Ubuntu 24.04.4 (systemd 255, dig 9.18.39) and Rocky Linux 10.2 (NetworkManager 1.56, BIND 9.18.33) on iximiuz Labs FlexBox microVMs, kernel 6.1.167, 2026-09.

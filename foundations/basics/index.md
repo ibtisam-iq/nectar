@@ -27,5 +27,5 @@ These guides intentionally avoid duplicating deeper sections in Nectar. Once the
 
 - **[Codebase Structures](../codebase-structures/README.md):** How real Java, Node.js, Python, and .NET repositories are laid out on disk.
 - **[YAML Course](../yaml/README.md):** Complete guide to YAML syntax, nesting, multi-line strings, and production pitfalls.
-- **[Networking](../networking/Networking.md):** IP addressing, subnets, DNS resolution, OSI layers, and TLS certificates.
+- **[Networking](../networking/README.md):** IP addressing, subnets, DNS resolution, OSI layers, and TLS certificates.
 - **[Linux](../linux/README.md):** Full 20-module Linux systems and shell curriculum.

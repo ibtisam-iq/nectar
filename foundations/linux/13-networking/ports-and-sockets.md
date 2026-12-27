@@ -319,6 +319,6 @@ tcp        0      0 0.0.0.0:50061           0.0.0.0:*               LISTEN      
 - [Sockets and TCP States](sockets-and-tcp-states.md): what happens inside a socket
 - [Connectivity Testing](connectivity-testing.md): `nc`, `curl` and `/dev/tcp` from the client side
 - [File Descriptors](../02-files-and-filesystem/file-descriptors.md): sockets are file descriptors
-- [Networking Inbound and Outbound](../../networking/networking-inbound-outbound.md): ports from the network's point of view
+- [Networking Inbound and Outbound](../../networking/routing-nat-and-firewalls.md): ports from the network's point of view
 
 Captured on Rocky Linux 10.2 and Ubuntu 24.04.4 (iximiuz Labs FlexBox microVMs, kernel 6.1.167, iproute2 6.17 and 6.1), 2026-09.

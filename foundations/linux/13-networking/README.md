@@ -1,6 +1,6 @@
 # Networking
 
-How a Linux host gets its addresses and routes, resolves names, opens and tracks sockets, and how to test, capture and troubleshoot traffic between hosts, including time sync, reverse proxies and WireGuard. Protocol theory lives in the [networking notes](../../networking/Networking.md).
+How a Linux host gets its addresses and routes, resolves names, opens and tracks sockets, and how to test, capture and troubleshoot traffic between hosts, including time sync, reverse proxies and WireGuard. Protocol theory lives in the [networking notes](../../networking/README.md).
 
 ---
 

@@ -376,6 +376,6 @@ This is the fix for a host with two uplinks whose replies leave through the wron
 - [Connectivity Testing](connectivity-testing.md): `traceroute` and `mtr` in detail
 - [Packet Capture](packet-capture.md): `tcpdump` filters
 - [sysctl](../11-kernel-and-hardware/sysctl.md): making `ip_forward` persistent
-- [Packet Journey](../../networking/packet-journey-ibtisam-iq.md): the path of a packet across networks
+- [Packet Journey](../../networking/packet-journey.md): the path of a packet across networks
 
 Captured on Rocky Linux 10.2 and Ubuntu 24.04.4 (iximiuz Labs FlexBox microVMs, kernel 6.1.167), 2026-09. MAC addresses are replaced with placeholders.

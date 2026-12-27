@@ -52,7 +52,7 @@ An IP address identifies **which machine** to reach; a **port number** (`1` to `
 | `8080` / `3000` / `5000` | Custom HTTP | Common internal ports for backend apps behind a reverse proxy |
 
 > [!TIP]
-> For deep coverage of IPv4/CIDR, public vs. private IPs, DNS resolution, OSI layers, and TLS certificates, see [Networking](../networking/Networking.md).
+> For deep coverage of IPv4/CIDR, public vs. private IPs, DNS resolution, OSI layers, and TLS certificates, see [Networking](../networking/README.md).
 
 ---
 

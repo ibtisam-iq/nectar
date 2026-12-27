@@ -1,7 +1,14 @@
 title: Networking
 nav:
-  - Custom Domain Setup with HTTPS: ssl-custom-domain-setup.md
-  - DNS Resolution with Curl: curl-dns-resolution.md
-  - Networking Basics: Networking.md
+  - Overview & Ports: README.md
+  - OSI & TCP/IP Models: osi-model.md
+  - Layer 2 (MAC, ARP & VLANs): mac-and-arp.md
+  - IP Addressing & Subnetting: ip-addressing-and-subnetting.md
+  - Routing, NAT & Firewalls: routing-nat-and-firewalls.md
+  - TCP, UDP & Ports: tcp-udp-and-ports.md
+  - DNS & cURL Debugging: dns-and-curl-debugging.md
+  - HTTP & Load Balancing: http-and-load-balancing.md
+  - SSL/TLS Certificates: ssl-tls-certificates-guide.md
+  - Custom Domain HTTPS: ssl-custom-domain-setup.md
   - Accessing Private Machines: accessing-private-machines.md
-  - ...
+  - End-to-End Packet Journey: packet-journey.md

@@ -285,6 +285,6 @@ Minimal images and containers often lack `ip`, `ss`, `nc` and `dig`. The same la
 - [DNS Not Resolving](../interview/scenarios/dns-not-resolving.md): the ladder applied to name resolution
 - [Connectivity Testing](connectivity-testing.md): each test tool in detail
 - [Packet Capture](packet-capture.md): proving where packets stop
-- [Packet Journey](../../networking/packet-journey-ibtisam-iq.md): what happens on the network between the steps
+- [Packet Journey](../../networking/packet-journey.md): what happens on the network between the steps
 
 Captured on Ubuntu 24.04.4 and Rocky Linux 10.2 (nftables, nginx 1.26.3) on iximiuz Labs FlexBox microVMs, kernel 6.1.167, 2026-09. MAC addresses are replaced with placeholders.
