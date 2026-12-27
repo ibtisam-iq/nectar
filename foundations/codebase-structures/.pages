@@ -1,7 +1,8 @@
-title: Codebase Structures
+title: Codebase Anatomy
 nav:
-  - Home: README.md
-  - Java Project Structure: java.md
-  - Node.js Project Structure: nodejs.md
-  - Python Project Structure: python.md
-  - .NET Project Structure: dotNet.md
+  - How to Read Any Repo: README.md
+  - Java & Spring (Maven): java-maven-repos.md
+  - Node.js, Express & React: nodejs-web-repos.md
+  - Python Web & APIs: python-app-repos.md
+  - .NET & C# Apps: dotnet-app-repos.md
+  - Go Services: go-service-repos.md
