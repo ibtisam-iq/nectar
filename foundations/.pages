@@ -1,13 +1,13 @@
 title: Foundations
 nav:
   - Home: README.md
-  - yaml
-  - ssh
   - basics
   - codebase-structures
   - linux
   - networking
   - nginx
-  - bash
-  - python
-  - vim
+  - ssh
+  - yaml
+  # - bash
+  # - python
+  # - go

@@ -1,266 +1,102 @@
-# SSH — How It Actually Works
+# SSH Protocol Deep Dive
 
-SSH lets you log into a remote machine securely over a network. Port 22 is where it listens. But the real thing to understand is *what happens when you connect* — specifically the two phases every SSH connection goes through.
+SSH (Secure Shell) provides encrypted remote login and command execution over TCP port 22. Understanding how SSH works comes down to two phases that execute in strict order on every connection: first establishing an encrypted tunnel, then authenticating the user inside that tunnel.
 
----
+## 1. The Two Phases of an SSH Connection
 
-## The Two Phases
-
-Every SSH connection has exactly two phases:
-
-| Phase | What Happens |
-|---|---|
-| **Phase 1 — Tunnel** | An encrypted channel is built so nothing you send can be read by anyone in between |
-| **Phase 2 — Auth** | You prove your identity to the server inside that encrypted channel |
-
-Phase 1 always completes first. Your password or private key never travels unencrypted.
-
----
-
-## Phase 1 — Building the Tunnel
-
-When you run `ssh user@server-ip`:
-
-1. TCP connection is made to port 22
-2. Both sides agree on which encryption algorithms to use
-3. A shared session key is generated using **Diffie-Hellman** — both sides independently compute the same secret without ever sending it over the wire
-4. All further communication is encrypted with this key
-5. The server sends its **host key** — the client checks `~/.ssh/known_hosts` to verify this is the right server
-
-The important thing: **no key is ever transmitted**. Both sides compute the same session key independently.
-
----
-
-## Phase 2 — Authentication
-
-Once the tunnel is up, the server asks: prove who you are.
-
-### Public Key Authentication (the standard)
-
-1. Server looks up your public key in `~/.ssh/authorized_keys`
-2. Server sends a **random challenge** — a unique string
-3. Your machine **signs** the challenge using your **private key** — locally
-4. Server **verifies** the signature using your public key
-5. Match → you are in
-
-```
-YOUR MACHINE                              SERVER
-────────────                              ──────
-ssh user@IP  ──────────────────────────►  checks authorized_keys
-             ◄──── random challenge ────  "prove it: a7f3k9x2..."
-Sign(challenge, private_key)
-             ────── signature ──────────► verify(signature, public_key) ✅
-```
-
-**The private key never leaves your machine.** Not even inside the encrypted tunnel.
-
----
-
-## The `.ssh` Directory — What Lives There
-
-| File | Created By | Lives On | Purpose |
-|---|---|---|---|
-| `id_ed25519` | `ssh-keygen` | Your machine only | Your private key — signs challenges |
-| `id_ed25519.pub` | `ssh-keygen` | Your machine + every server you access | Your public key — copied to servers |
-| `authorized_keys` | You / system | The **server** | List of public keys allowed to SSH in |
-| `known_hosts` | SSH automatically | Your machine (client) | Fingerprints of servers you have connected to |
-| `config` | You manually | Your machine | Shortcuts and per-host settings |
-
-### Core Rule
-
-```
-id_ed25519 + id_ed25519.pub  →  you SSH OUT to other servers
-authorized_keys              →  others SSH IN to this machine
-```
-
-A machine can play both roles at once — which is why a lab machine like `dev-machine` has all files present.
-
----
-
-## The `authorized_keys` File Format
-
-Each line is one public key, in three parts:
-
-```
-ssh-ed25519  AAAAC3NzaC1lZDI1NTE5AAAA...  laborant@k8s-omni (managed)
-    ①               ②                              ③
-```
-
-| Part | Name | Effect |
+| Phase | Purpose | Key Pair Used |
 |---|---|---|
-| `ssh-ed25519` | Key type | Algorithm used |
-| `AAAAC3...` | Key data | The actual cryptographic material |
-| `laborant@k8s-omni` | Comment | Human label only — SSH ignores it completely |
+| **Phase 1: Encrypted Tunnel & Host Verification** | Negotiate cipher suites, derive a shared session key via Diffie-Hellman, and verify the server's identity against `~/.ssh/known_hosts`. | Server's **host key pair** (`/etc/ssh/ssh_host_*`) |
+| **Phase 2: User Authentication** | Prove your identity to the server inside the already-encrypted channel (public key challenge-response or password). | Your **user key pair** (`~/.ssh/id_ed25519`) |
+
+Phase 1 always completes before Phase 2 starts. Credentials and private key signatures never travel in plaintext.
+
+### Phase 1: Building the Encrypted Tunnel
+
+1. The client opens a TCP connection to port 22.
+2. Client and server negotiate cryptographic algorithms (key exchange, cipher, MAC).
+3. Both sides derive an identical ephemeral session key using **Diffie-Hellman** (such as `curve25519-sha256`) without transmitting the session key over the network.
+4. The server presents its public **host key**; the client checks its fingerprint against `~/.ssh/known_hosts`.
+
+### Phase 2: Public Key Authentication (Challenge-Response)
+
+1. The server looks up your public key in `~/.ssh/authorized_keys`.
+2. The server generates a random challenge and sends it to the client.
+3. Your client signs the challenge locally using your **private key** (`~/.ssh/id_ed25519`).
+4. The server verifies the signature using your stored **public key**. If valid, access is granted.
+
+```text
+CLIENT                                     SERVER
+------                                     ------
+ssh user@host  ------------------------->  Checks ~/.ssh/authorized_keys
+               <--- random challenge ----  Sends nonce to prove key ownership
+Signs locally with private key
+               ------- signature ------->  Verifies with public key -> Access granted
+```
+
+> [!IMPORTANT]
+> Your private key never leaves your local machine, not even inside the encrypted SSH tunnel.
 
 ---
 
-## The `known_hosts` File
+## 2. Files Inside `~/.ssh/`
 
-This lives on the **client**. It records the fingerprint of every server you have connected to.
+| File | Lives On | Purpose |
+|---|---|---|
+| `id_ed25519` | Client only | Your private key (signs authentication challenges) |
+| `id_ed25519.pub` | Client + target servers | Your public key (copied to servers' `authorized_keys`) |
+| `authorized_keys` | Target server | Public keys permitted to log into that Linux account |
+| `known_hosts` | Client | Trusted host key fingerprints of servers you previously connected to |
+| `config` | Client | Host aliases, default usernames, key paths, and `ProxyJump` rules |
 
-First connection to a new server:
-```
-The authenticity of host '13.x.x.x' can't be established.
-ED25519 key fingerprint is SHA256:xK9mN2...
-Are you sure you want to continue connecting? (yes/no)?
+Core rule:
+- `id_ed25519` + `id_ed25519.pub` are used to **SSH out** to other servers.
+- `authorized_keys` controls who can **SSH in** to the current server.
+
+### `authorized_keys` Line Format
+
+```text
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... user@workstation
 ```
 
-Type `yes` → fingerprint saved. Every future connection silently verifies it matches.
-
-If it does not match (server rebuilt, or an attack):
-```
-WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!
-```
-SSH blocks the connection. This is not a bug — it is working correctly.
+Each line contains three space-separated fields: key type (`ssh-ed25519`), base64 public key material, and an optional comment (ignored by SSH, used only as a human label).
 
 ---
 
-## `ssh-keygen` — What It Does
+## 3. One Private Key for Many Servers
+
+You do not need a separate private key per server. Generate **one** Ed25519 key pair on your workstation and distribute the **public** key to every server you access:
 
 ```bash
-ssh-keygen -t ed25519 -C "label@machine"
-```
-
-Generates two files:
-- `~/.ssh/id_ed25519` — private key
-- `~/.ssh/id_ed25519.pub` — public key
-
-You run this **once** on your machine. The files stay there permanently. Some systems (AWS EC2, lab environments) auto-generate a key pair during provisioning — so a fresh machine may already have one.
-
----
-
-## One Private Key — Many Servers
-
-This is the most important thing to understand clearly.
-
-You do not need a separate private key per server. You need **one private key on your machine** and your **public key on every server**.
-
-```
-YOUR MACHINE
-├── ~/.ssh/id_ed25519        ← stays here, never moves
-└── ~/.ssh/id_ed25519.pub    ← copy of this goes to every server
-
-SERVER-01  authorized_keys → your public key
-SERVER-02  authorized_keys → your public key
-...
-SERVER-50  authorized_keys → your public key
-
-ssh user@server-01  → id_ed25519 signs → ✅
-ssh user@server-50  → id_ed25519 signs → ✅
-```
-
-One key. Fifty servers. The private key never moves.
-
----
-
-## Two Patterns: Generic vs AWS EC2
-
-There are two real-world patterns. The mechanism is identical — only who generates the key pair differs.
-
-### Pattern 1: Self-Managed (Generic)
-
-You generate the key pair yourself.
-
-```bash
-# Step 1: Generate key pair (once, on your machine)
-ssh-keygen -t ed25519 -C "your-label"
-
-# Step 2: Copy public key to the server
+ssh-keygen -t ed25519 -C "user@workstation"
 ssh-copy-id user@server-ip
-# → appends id_ed25519.pub into server's authorized_keys
-
-# Step 3: Connect
 ssh user@server-ip
-# → SSH finds ~/.ssh/id_ed25519 automatically (default location)
-# → no -i flag needed
 ```
 
-### Pattern 2: AWS EC2
+### Self-Managed Keys vs. AWS EC2 `.pem` Keys
 
-AWS generates the key pair on your behalf.
+The underlying SSH protocol is identical; only who generates the key pair differs:
 
-```bash
-# Step 1: In AWS Console → create key pair during EC2 launch
-# → AWS generates the key pair
-# → AWS injects the public key into EC2's authorized_keys
-# → You download the private key as a .pem file
+- **Self-managed:** You run `ssh-keygen` locally and copy `~/.ssh/id_ed25519.pub` to the server. SSH automatically checks `~/.ssh/id_ed25519`, `~/.ssh/id_ecdsa`, and `~/.ssh/id_rsa`, so `-i` is not needed.
+- **AWS EC2 generated `.pem`:** AWS generates a key pair on your behalf, injects the public key into the EC2 instance's `authorized_keys`, and lets you download the private key once as a `.pem` file. Because the `.pem` sits outside default paths, you pass `-i`:
+  ```bash
+  chmod 400 ~/.ssh/my-key.pem
+  ssh -i ~/.ssh/my-key.pem ec2-user@ec2-ip
+  ```
 
-# Step 2: Fix permissions
-chmod 400 ~/.ssh/my-key.pem
-
-# Step 3: Connect
-ssh -i ~/.ssh/my-key.pem ec2-user@ec2-ip
-# → -i needed because key is not at default location
-```
-
-### The `.pem` File Is YOUR Private Key
-
-This confuses almost everyone. The `.pem` file AWS gives you is **not the EC2 server's key**. It is **your** private key — AWS generated it on your behalf and handed it to you.
-
-- AWS does not keep a copy
-- The EC2 server has your **public key** in its `authorized_keys`
-- You use the `.pem` (your private key) to sign the challenge in Phase 2
-- If you lose the `.pem`, AWS cannot recover it — because it was always yours
-
-### Using Your Existing Key with EC2 (Recommended)
-
-You do not have to use AWS-generated keys. You can import your own:
-
-```bash
-# Register your existing public key with AWS
-aws ec2 import-key-pair \
-  --key-name "my-macbook-key" \
-  --public-key-material fileb://~/.ssh/id_ed25519.pub
-```
-
-Select `my-macbook-key` when launching EC2. Now connect without any `-i` flag:
-
-```bash
-ssh ec2-user@ec2-ip
-# SSH finds ~/.ssh/id_ed25519 automatically
-```
-
-Same one key. Works for EC2 too.
+> [!TIP]
+> You can import your own existing public key into AWS instead of managing `.pem` files:
+> ```bash
+> aws ec2 import-key-pair \
+>   --key-name "workstation-ed25519" \
+>   --public-key-material fileb://~/.ssh/id_ed25519.pub
+> ```
 
 ---
 
-## Why `-i` Is Sometimes Needed and Sometimes Not
+## 4. Strict File Permissions
 
-SSH looks for private keys in these default locations automatically:
-
-```
-~/.ssh/id_ed25519
-~/.ssh/id_ecdsa
-~/.ssh/id_rsa
-```
-
-If your key is there — no `-i` needed.  
-If your key has a different name or location (like `my-key.pem`) — specify it:
-
-```bash
-ssh -i ~/Downloads/my-key.pem ec2-user@server-ip
-```
-
-The `-i` flag is not about *whether* the private key is used — it is always used. It is about whether SSH can *find* it on its own.
-
----
-
-## Two Key Pairs on Every SSH Connection
-
-There are actually **two** key pairs involved in every connection — for different purposes:
-
-| Key Pair | Belongs To | Used In | You Have |
-|---|---|---|---|
-| Your user key pair | You | Phase 2 — you prove your identity | Both private + public |
-| Server's host key pair | The server | Phase 1 — server proves its identity | Only the fingerprint (in `known_hosts`) |
-
-The server's private key lives at `/etc/ssh/ssh_host_ed25519_key` — inside the server, never accessible to you. You only ever see its fingerprint. These are completely separate from your user key pair and serve a different purpose.
-
----
-
-## File Permissions — Why SSH Enforces Them
-
-SSH refuses to use key files that are too permissive. If others on the system can read your private key, the key is worthless.
+OpenSSH enforces strict permissions and refuses to use private keys readable by other users (`WARNING: UNPROTECTED PRIVATE KEY FILE!`):
 
 ```bash
 chmod 700 ~/.ssh
@@ -269,64 +105,22 @@ chmod 644 ~/.ssh/id_ed25519.pub
 chmod 600 ~/.ssh/authorized_keys
 ```
 
-If permissions are wrong, SSH prints:
-```
-WARNING: UNPROTECTED PRIVATE KEY FILE!
-```
-Fix: `chmod 600 ~/.ssh/id_ed25519`
-
 ---
 
-## Common Errors
+## 5. Common Errors
 
 ### `Permission denied (publickey)`
-Your public key is not in the server's `authorized_keys`, or SSH could not find your private key.
-```bash
-ssh -v user@server-ip     # shows exactly what SSH is trying
-cat ~/.ssh/id_ed25519.pub # compare with server's authorized_keys
-```
+**Cause:** Your public key is missing from the server's `authorized_keys`, file permissions on the server fail `StrictModes`, or the client did not offer the right private key.
+**Fix:** Run `ssh -v user@server-ip` to inspect which keys are offered and verify `~/.ssh/authorized_keys` permissions (`600`) and ownership on the server.
 
 ### `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!`
-Server fingerprint changed (server rebuilt, or possible attack).
+**Cause:** The server's host key changed (common after rebuilding an EC2/VM at the same IP, or a potential MITM attack).
+**Fix:** Confirm the rebuild is legitimate, then remove the stale fingerprint and reconnect:
 ```bash
-ssh-keygen -R server-ip   # remove old entry
-ssh user@server-ip        # reconnect and save new fingerprint
-```
-
-### `WARNING: UNPROTECTED PRIVATE KEY FILE!`
-```bash
-chmod 600 ~/.ssh/id_ed25519
-```
-
----
-
-## Quick Reference
-
-```bash
-# Generate key pair
-ssh-keygen -t ed25519 -C "label@machine"
-
-# Copy public key to a server
-ssh-copy-id user@server-ip
-
-# Connect (key at default location)
-ssh user@server-ip
-
-# Connect (key at custom path)
-ssh -i ~/.ssh/my-key.pem ec2-user@server-ip
-
-# Debug a failing connection
-ssh -v user@server-ip
-
-# Fix known_hosts after server rebuild
 ssh-keygen -R server-ip
-
-# View your public key
-cat ~/.ssh/id_ed25519.pub
-
-# View who can SSH into this machine
-cat ~/.ssh/authorized_keys
-
-# View servers you have connected to before
-cat ~/.ssh/known_hosts
+ssh user@server-ip
 ```
+
+## Related
+
+- [SSH and Remote Access](../linux/14-ssh-and-remote-access/README.md): Client config, `ProxyJump`, tunnels, `sshd` hardening, and troubleshooting ladder

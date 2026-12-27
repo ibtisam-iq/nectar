@@ -86,6 +86,8 @@ editor - auto mode
 !!! warning "sudo vim gives the editor root privileges"
     From `sudo vim`, `:!sh` opens a root shell, which bypasses a sudoers rule meant to allow editing only. `sudoedit` copies the file, runs the editor as the user, and writes the result back as root.
 
+For YAML editing in `vim`, add `set sw=2 ts=2 et ai` and `syntax on` to `~/.vimrc` so `Tab` inserts two spaces instead of a tab character.
+
 ---
 
 ## Interview Checkpoints

@@ -18,7 +18,3 @@ Use these pages to quickly refresh a concept or to get the minimal, practical vi
 ### Networking
 - [Networking Basics](../networking/Networking.md)
 - [DNS Resolution (curl)](../networking/curl-dns-resolution.md)
-
-### Other tools
-- [Bash Notes](../bash/ibtisam.sh.md)
-- [Vimrc Guide](../vim/vimrc_guide.md)
